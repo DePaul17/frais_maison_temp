@@ -1,0 +1,22 @@
+# Activer le moteur de réécriture
+RewriteEngine On
+
+# Autoriser les requêtes OPTIONS pour CORS
+<IfModule mod_headers.c>
+    Header always set Access-Control-Allow-Origin "http://localhost:8080"
+    Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+    Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+</IfModule>
+
+# Empêcher l'accès direct aux fichiers de configuration
+<FilesMatch "^(config\.php)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protection contre les injections SQL et XSS
+<IfModule mod_php7.c>
+    php_flag display_errors Off
+    php_flag log_errors On
+</IfModule>
+
